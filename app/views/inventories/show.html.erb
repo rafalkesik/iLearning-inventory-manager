@@ -10,7 +10,9 @@
     <div class="card">
       <div class="card-header">
         <span class='badge text-bg-info'><%= @inventory.category&.title %></span>
-        <span class='badge text-bg-warning'>Example_tag</span>
+        <% @inventory.tags.each do |tag| %>
+          <span class='badge text-bg-warning'><%= tag.title %></span>
+        <% end %>
       </div>
       <div class="card-body">
         <div class='row'>
