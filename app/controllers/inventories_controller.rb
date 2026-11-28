@@ -7,9 +7,8 @@ class InventoriesController < ApplicationController
 
   def new
     @inventory = Inventory.new
-    @categories = Category.all.map do |category|
-      [category.title, category.id]
-    end
+    @categories = Category.all.map { |category| [category.title, category.id] }
+    @tags = Tag.all.map(&:title)
   end
 
   def show
@@ -33,7 +32,7 @@ class InventoriesController < ApplicationController
   private
 
     def inventory_params
-      permitted = params.require(:inventory).permit(:title, :description, :visibility, :category_id)
+      permitted = params.require(:inventory).permit(:title, :description, :visibility, :category_id, tag_names: [])
       permitted.compact_blank
     end
 end

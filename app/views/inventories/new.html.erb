@@ -19,10 +19,17 @@
                         class: 'form-select', required: true %>
         </div>
         <div class='mt-5'>
-          <%= f.label :category_id, "Category (optional)", class: 'form-label' %>
+          <%= f.label :category_id, "Category", class: 'form-label' %>
           <%= f.select :category_id, @categories,
                         { prompt: "Choose category..." },
-                        class: 'form-select' %>
+                        class: 'form-select', required: true %>
+        </div>
+        <div>
+          <%= f.label :tag_names, "Tag (optional)", class: 'form-label' %>
+          <%= f.select :tag_names, @tags, {},
+                        { multiple: true,
+                          class: 'form-select',
+                          data: { controller: 'tom-select' } } %>
         </div>
 
         <%= f.submit "Sign up", class: 'btn btn-primary' %>
