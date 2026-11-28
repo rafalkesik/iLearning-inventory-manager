@@ -3,6 +3,8 @@ class Inventory < ApplicationRecord
   belongs_to :author, class_name: 'User'
   has_many :inventory_tags, dependent: :destroy
   has_many :tags, through: :inventory_tags
+  has_many :items, dependent: :destroy
+  has_many :fields, dependent: :destroy
 
   enum :visibility, { public: 'public', private: 'private' }, prefix: true, validate: true
 
