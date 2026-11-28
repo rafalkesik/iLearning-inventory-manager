@@ -10,7 +10,7 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :inventories, only: %i[index new create show]
+  resources :inventories, only: %i[index show new create destroy]
   resources :categories,  only: %i[new create]
   resources :tags,        only: %i[new create]
 

@@ -29,6 +29,18 @@ class InventoriesController < ApplicationController
     end
   end
 
+  def destroy
+    @inventory = Inventory.find(params[:id])
+    
+    if @inventory&.destroy
+      flash[:success] = "Successfully deleted the inventory"
+      redirect_to inventories_path, status: :see_other
+    else
+      flash[:warning] = "Something went wrong"
+      render :show, status: :unprocessable_entity
+    end
+  end
+
   private
 
     def inventory_params

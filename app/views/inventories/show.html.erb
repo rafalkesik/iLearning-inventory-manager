@@ -8,7 +8,7 @@
                 class: 'btn btn-outline-secondary align-self-start' %>
 
     <div class="card">
-      <div class="card-header">
+      <div class="card-header d-flex align-items-center gap-1">
         <span class='badge text-bg-info'><%= @inventory.category&.title %></span>
         <% @inventory.tags.each do |tag| %>
           <span class='badge text-bg-warning'><%= tag.title %></span>
@@ -21,9 +21,14 @@
             <p class="card-text"><%= @inventory.description %></p>
           </div>
           
-          <p class='col-4 fw-lighter fw-italic text-end'>
-            Author: <%= @inventory.author.email %>
-          </p>
+          <div class='col-4 fw-lighter fw-italic text-end d-flex flex-column gap-2'>
+            <%= button_to "Delete", inventory_path, method: :delete,
+                          form: { data: { turbo_confirm: "Are you sure?" } },
+                          class: 'btn btn-outline-danger align-self-end' %>
+            <p class='mt-auto'>
+              Author: <%= @inventory.author.email %>
+            </p>
+          </div>
         </div>
       </div>
     </div>
