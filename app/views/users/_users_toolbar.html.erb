@@ -1,39 +1,13 @@
 <div class='bg-body-tertiary p-2 d-flex flex-wrap gap-2'>
-  <span class='relative group'>
-    <button type="submit"
-            class="btn btn-sm btn-warning"
-            formaction="<%= bulk_promote_users_path %>"
-            tabindex="0"
-            data-bs-toggle="popover"
-            data-bs-trigger="hover focus"
-            data-bs-content="Promote selected users to admin role">
-      ⤴️ Promote
-    </button>
-  </span>
+  <%= render partial: 'shared/toolbar_button',
+             locals: { color_class: "btn-warning", action: bulk_promote_users_path,
+                       title: "⤴️ Promote", desc: "Promote selected users to admin role", method: "patch" } %>
 
-  <span class='relative group'>
-    <button type="submit"
-            class="btn btn-sm btn-success"
-            formaction="<%= bulk_downgrade_users_path %>"
-            tabindex="0"
-            data-bs-toggle="popover"
-            data-bs-trigger="hover focus"
-            data-bs-content="Strip selected users from admin role">
-      ⤵️
-    </button>
-  </span>
+  <%= render partial: 'shared/toolbar_button',
+             locals: { color_class: "btn-success", action: bulk_downgrade_users_path,
+                       title: "⤵️", desc: "Strip selected users from admin role", method: "patch" } %>
 
-  <span class='relative group'>
-    <button type="submit"
-            class="btn btn-sm btn-danger"
-            formaction="<%= bulk_destroy_users_path %>"
-            tabindex="0"
-            name="_method"
-            value="delete"
-            data-bs-toggle="popover"
-            data-bs-trigger="hover focus"
-            data-bs-content="Delete selected users">
-      🗑️
-    </button>
-  </span>
+  <%= render partial: 'shared/toolbar_button',
+             locals: { color_class: "btn-danger", action: bulk_destroy_users_path,
+                       title: "🗑️", desc: "Delete selected users", method: "delete" } %>
 </div>
