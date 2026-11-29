@@ -13,10 +13,12 @@ Rails.application.routes.draw do
     resources :fields do
       patch :move, on: :member
     end
+    resources :items, only: %i[new create] do
+      delete :bulk_destroy, on: :collection
+    end
   end
   resources :categories,  only: %i[new create]
   resources :tags,        only: %i[new create]
-  resources :items,       only: %i[show new create destroy]
 
   root "inventories#index"
 end

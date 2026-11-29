@@ -1,13 +1,13 @@
 <p>This is some placeholder content the <strong>Items tab’s</strong> associated content.</p>
 
 
-<%= form_with url: items_path do %>
+<%= form_with do %>
   <div>
     <div class="digg_pagination mb-1">
       <%= will_paginate @items, container: false %>
     </div>
 
-    <%= render 'users/users_toolbar' %> 
+    <%= render 'inventories/inventory_items_toolbar' %> 
 
     <%= render 'inventories/items_table' %>
  </div>
