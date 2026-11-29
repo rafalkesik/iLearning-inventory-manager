@@ -14,14 +14,15 @@ class InventoriesController < ApplicationController
   def show
     @tabs = ['Items', 'Chat ∅', 'Settings ∅', 'Custom ID ∅', 'Fields ∅', 'Access ∅', 'Stats ∅', 'Export ∅']
     @inventory = Inventory.find(params[:id])
-    @visible_fields = @inventory.fields.where(is_displayed: true).order(:id).to_a
+    @visible_fields = @inventory.fields.where(is_displayed: true)
     @items = @inventory.items
                        .includes(:field_values)
-                       .order(:id)
+                       .order(:created_at)
                        .paginate(page: params[:page])
-    @values = @items.each_with_object({}) do |item, hash|
-                hash[item.id] = item.field_values.index_by(&:field_id)
-    end        
+    @values_hash = FieldValue
+                    .where(item_id: @items.map(&:id), field_id: @visible_fields.map(&:id))
+                    .map { |fieldValue| [[fieldValue.item_id, fieldValue.field_id], fieldValue.value] }
+                    .to_h
   end
 
   def create

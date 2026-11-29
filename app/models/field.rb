@@ -1,5 +1,7 @@
 class Field < ApplicationRecord
   belongs_to :inventory
+  acts_as_list scope: :inventory, sequential_updates: true
+  
   has_many :field_values, dependent: :destroy
 
   enum :field_type, { singleline_text: 0, multiline_text: 1, number: 2, attachment_link: 3, checkbox: 4 }, validates: true

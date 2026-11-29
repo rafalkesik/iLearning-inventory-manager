@@ -9,8 +9,11 @@ Rails.application.routes.draw do
       patch  :bulk_downgrade
     end
   end
-
-  resources :inventories, only: %i[index show new create destroy]
+  resources :inventories, only: %i[index show new create destroy] do
+    resources :fields do
+      patch :move, on: :member
+    end
+  end
   resources :categories,  only: %i[new create]
   resources :tags,        only: %i[new create]
   resources :items,       only: %i[show new create destroy]

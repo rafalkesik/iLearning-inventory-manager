@@ -4,7 +4,7 @@
 <%= form_with url: items_path do %>
   <div>
     <div class="digg_pagination mb-1">
-      <%= will_paginate @items, :container => false %>
+      <%= will_paginate @items, container: false %>
     </div>
 
     <%= render 'users/users_toolbar' %> 
@@ -18,7 +18,7 @@
               <input
                 type="checkbox"
                 class="form-check-input"
-                id='select-all-users'
+                id='select-all-items'
                 autocomplete='off'
                 data-checkbox-select-all-target="selectAll"
                 data-action="click->checkbox-select-all#toggleAll"
@@ -44,7 +44,7 @@
                 />
               </td>
               <% @visible_fields.each do |field| %>
-                <td><%= @values.dig(item.id, field.id)&.value %></td>
+                <td><%= @values_hash[[item.id, field.id]] %></td>
               <% end %>
             </tr>
           <% end %>

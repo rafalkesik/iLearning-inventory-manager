@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_11_28_231256) do
+ActiveRecord::Schema[7.1].define(version: 2026_11_29_105632) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -44,6 +44,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_11_28_231256) do
     t.bigint "inventory_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "position"
+    t.index ["inventory_id", "position"], name: "index_fields_on_inventory_id_and_position", unique: true
     t.index ["inventory_id"], name: "index_fields_on_inventory_id"
     t.index ["title"], name: "index_fields_on_title", unique: true
   end
