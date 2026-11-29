@@ -11,6 +11,8 @@ class Inventory < ApplicationRecord
   validates :title, presence: true, length: { maximum: TITLE_MAX_LENGTH }
   validates :description, length: { maximum: DESCRIPTION_MAX_LENGTH }
 
+  self.per_page = 5
+
   def tag_names=(inputs)
     unique_inputs = inputs.uniq(&:downcase).reject(&:blank?)
 

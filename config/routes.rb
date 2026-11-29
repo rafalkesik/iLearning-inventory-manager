@@ -13,6 +13,7 @@ Rails.application.routes.draw do
   resources :inventories, only: %i[index show new create destroy]
   resources :categories,  only: %i[new create]
   resources :tags,        only: %i[new create]
+  resources :items,       only: %i[show new create destroy]
 
   root "inventories#index"
 end
