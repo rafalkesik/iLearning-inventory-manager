@@ -1,0 +1,42 @@
+<div class='table-responsive'>
+  <table class="table table-hover" data-controller="checkbox-select-all"
+          data-checkbox-select-all-toggle-key-value="x">
+    <thead>
+      <tr>
+        <th>
+          <input
+            type="checkbox"
+            class="form-check-input"
+            id='select-all-items'
+            autocomplete='off'
+            data-checkbox-select-all-target="selectAll"
+            data-action="click->checkbox-select-all#toggleAll"
+            />
+        </th>
+        <% @visible_fields.each do |field| %>
+          <th><%= field.title %></th> 
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% @items.each do |item| %>
+        <tr>
+          <td>
+            <input
+              type="checkbox"
+              class="form-check-input"
+              name='user_ids[]'
+              autocomplete='off'
+              value='<%= item.id %>'
+              data-checkbox-select-all-target="checkbox"
+              data-action="click->checkbox-select-all#toggle"
+            />
+          </td>
+          <% @visible_fields.each do |field| %>
+            <td><%= @values_hash[[item.id, field.id]] %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
