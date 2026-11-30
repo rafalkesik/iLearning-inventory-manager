@@ -13,8 +13,11 @@ Rails.application.routes.draw do
     resources :fields do
       patch :move, on: :member
     end
-    resources :items, only: %i[new create] do
+    resources :items, only: %i[show new create update] do
       delete :bulk_destroy, on: :collection
+      resources :field_values, only: [] do
+        patch  :bulk_update, on: :collection
+      end
     end
   end
   resources :categories,  only: %i[new create]

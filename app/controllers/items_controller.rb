@@ -19,6 +19,16 @@ class ItemsController < ApplicationController
     redirect_back fallback_location: inventory_path(@inventory), status: :see_other
   end
 
+  def show
+    @item = Item.find(params[:id])
+    @inventory = @item.inventory
+    @fields = @inventory.fields.where(is_displayed: true)
+    @values_hash = FieldValue
+                    .where(field_id: @fields.map(&:id), item_id: @item.id)
+                    .map { |fieldValue| [fieldValue.field_id, fieldValue.value] }
+                    .to_h
+  end
+
   def bulk_destroy
     Item.where(id: params[:items_ids]).destroy_all
 

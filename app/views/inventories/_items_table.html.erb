@@ -20,8 +20,8 @@
     </thead>
     <tbody>
       <% @items.each do |item| %>
-        <tr>
-          <td>
+        <tr class='position-relative'>
+          <td class='position-relative' style='z-index: 2;'>
             <input
               type="checkbox"
               class="form-check-input"
@@ -32,8 +32,16 @@
               data-action="click->checkbox-select-all#toggle"
             />
           </td>
-          <% @visible_fields.each do |field| %>
-            <td><%= @values_hash[[item.id, field.id]] %></td>
+          <% @visible_fields.each_with_index do |field, index| %>
+            <td>
+              <% if index === 0 %>
+                <%= link_to inventory_item_path(@inventory, item), class: 'stretched-link text-decoration-none text-reset' do %>
+                  <%= @values_hash[[item.id, field.id]] %>
+                <% end %>
+              <% else %>
+                <%= @values_hash[[item.id, field.id]] %>
+              <% end %>
+            </td>
           <% end %>
         </tr>
       <% end %>

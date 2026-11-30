@@ -1,13 +1,13 @@
 <div class='d-flex flex-column gap-5'>
   <h1>
-    Inventory view
+    Manage the inventory
   </h1>
 
   <div class='d-flex flex-column gap-3 px-3'>
     <%= link_to "←Back to the list", inventories_path,
                 class: 'btn btn-outline-secondary align-self-start' %>
 
-    <div class="card">
+    <div class="card mb-3">
       <div class="card-header d-flex align-items-center gap-1">
         <span class='badge text-bg-info'><%= @inventory.category&.title %></span>
         <% @inventory.tags.each do |tag| %>
@@ -32,7 +32,6 @@
         </div>
       </div>
     </div>
-    
     <%= render 'inventories/inventory_table' %>
   </div>
 </div>

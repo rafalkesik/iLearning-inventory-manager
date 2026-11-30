@@ -1,0 +1,28 @@
+<div class='d-flex flex-column gap-5'>
+  <h1>
+    Edit the item
+  </h1>
+
+  <div class='d-flex flex-column gap-3 px-3'>
+    <%= link_to "←Back to the inventory", inventory_path(@inventory),
+                class: 'btn btn-outline-secondary align-self-start' %>
+
+    <div class="card">
+      <div class="card-header d-flex align-items-center gap-1">
+        Inventory: <span class='badge text-bg-info'><%= @inventory.title %></span>
+      </div>
+      <div class="card-body">
+        <div class='row'>
+          <div class='col-8'>
+            <%= render 'items/edit_form' %>
+          </div>          
+          <div class='col-4 fw-lighter fw-italic text-end d-flex flex-column gap-2'>
+            <%= button_to "Delete", inventory_item_path(@inventory, @item), method: :delete,
+                          form: { data: { turbo_confirm: "Are you sure?" } },
+                          class: 'btn btn-outline-danger align-self-end' %>
+          </div>
+        </div>
+      </div>
+    </div>    
+  </div>
+</div>
