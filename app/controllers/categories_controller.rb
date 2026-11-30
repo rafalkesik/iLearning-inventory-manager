@@ -12,8 +12,8 @@ class CategoriesController < ApplicationController
       flash[:success] = "Created category: '#{@category.title}'"
       redirect_to new_category_path, status: :see_other
     else
-      flash[:warning] = "Something went wrong"
-      redirect_to new_category_path, status: :see_other
+      flash[:warning] = "Failed to create a category"
+      redirect_to new_category_path, status: :unprocessable_entity
     end
   end
 

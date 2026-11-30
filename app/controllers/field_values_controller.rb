@@ -22,7 +22,7 @@ class FieldValuesController < ApplicationController
 
   rescue ActiveRecord::RecordInvalid => e
     flash[:warning] = e.message
-    redirect_back fallback_location: inventory_path(@item.inventory), status: :see_other
+    redirect_back fallback_location: inventory_path(@item.inventory), status: :unprocessable_entity
   end
 
 private

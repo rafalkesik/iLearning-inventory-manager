@@ -12,8 +12,8 @@ class TagsController < ApplicationController
       flash[:success] = "Created tag: '#{@tag.title}'"
       redirect_to new_tag_path, status: :see_other
     else
-      flash[:warning] = "Something went wrong"
-      redirect_to new_tag_path, status: :see_other
+      flash[:warning] = "Failed to create tag"
+      redirect_to new_tag_path, status: :unprocessable_entity
     end
   end
 

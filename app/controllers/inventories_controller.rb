@@ -45,7 +45,7 @@ class InventoriesController < ApplicationController
       flash[:success] = "Successfully deleted the inventory"
       redirect_to inventories_path, status: :see_other
     else
-      flash[:warning] = "Something went wrong"
+      flash[:warning] = "Failed to delete the inventory"
       render :show, status: :unprocessable_entity
     end
   end
