@@ -1,22 +1,17 @@
 class ItemsController < ApplicationController
   before_action :verify_items_selected, only: %i[bulk_destroy]
-
-  def new
-    @inventory = Inventory.find(params[:inventory_id])
-    @item = @inventory.items.new
-    @fields = @inventory.fields.where(is_displayed: true)
-  end
+  before_action :verify_field, only: [:create]
 
   def create
     @inventory = Inventory.find(params[:inventory_id])
     @item = @inventory.items.new
-    
+        
     if @item.save
-      flash[:success] = "Item created successfully"
+      redirect_to inventory_item_path(@inventory, @item), status: :see_other
     else
-      flash[:warning] = "Something went wrong"
+      flash[:warning] = "Failed to create an item"
+      redirect_back fallback_location: inventory_path(@inventory), status: :unprocessable_entity
     end
-    redirect_back fallback_location: inventory_path(@inventory), status: :see_other
   end
 
   def show
@@ -41,5 +36,13 @@ class ItemsController < ApplicationController
     def verify_items_selected
       return if params[:items_ids].present?
       redirect_back fallback_location: root_path, alert: "No users selected", status: :see_other
+    end
+
+    def verify_field
+      inventory = Inventory.find(params[:inventory_id])
+      if inventory&.fields.empty?
+        flash[:warning] = "You must define fields, before you create an item."
+        redirect_back fallback_location: inventory_path(inventory), status: :see_other
+      end
     end
 end
