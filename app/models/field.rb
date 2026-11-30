@@ -9,6 +9,5 @@ class Field < ApplicationRecord
   validates :title, presence: true, length: { maximum: TITLE_MAX_LENGTH },
                     uniqueness: { case_sensitive: false }
   validates :description, length: { maximum: DESCRIPTION_MAX_LENGTH }
-  validates :is_displayed, presence: true
   validates :field_type, presence: true
 end

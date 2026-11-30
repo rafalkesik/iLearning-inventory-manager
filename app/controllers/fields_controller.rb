@@ -6,7 +6,6 @@ class FieldsController < ApplicationController
   def new
     @inventory = Inventory.find(params[:inventory_id])
     @field = Field.new
-    @field_types = Field.field_types.keys.map { |type| [type.humanize, type] }
   end
 
   def create
@@ -47,6 +46,6 @@ class FieldsController < ApplicationController
     end
 
     def field_params
-      params.require(:field).permit(:title, :description, :field_type, :is_displayed)
+      params.require(:field).permit(:title, :description, :field_type, :is_displayed, :inventory_id)
     end
 end

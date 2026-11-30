@@ -2,10 +2,8 @@
   <div class="col-12 col-sm-6 d-flex align-items-center justify-content-center">
     <div class="w-100 px-3" style="max-width: 24rem;">
       <h2 class='pb-3'>Create new field</h2>
-      <%= form_with model: @field, url: inventory_fields_path, class: 'd-flex flex-column gap-3' do |f| %>
+      <%= form_with model: @field, url: inventory_fields_path(@inventory), class: 'd-flex flex-column gap-3' do |f| %>
         <%= render "devise/shared/error_messages", resource: @field %>
-
-        <%= f.hidden_field :inventory_id, value: @inventory.id %>
         
         <div>
           <%= f.label :title, class: 'form-label' %>
@@ -18,7 +16,8 @@
         </div>
         <div>
           <%= f.label :field_type, class: 'form-label' %>
-          <%= f.select :field_type, @field_types,
+          <%= f.select :field_type,
+                        Field.field_types.keys.map { |type| [type.humanize, type] },
                         { prompt: "Choose field type..." },
                         class: 'form-select', required: true %>
         </div>
