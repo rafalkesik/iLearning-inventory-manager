@@ -5,6 +5,9 @@
         value="<%= method %>"
         data-bs-toggle="popover"
         data-bs-trigger="hover focus"
-        data-bs-content="<%= desc %>">
+        data-bs-content="<%= desc %>"
+        <% if method == "delete" %>
+          data-turbo-confirm="Are you sure?"
+        <% end %> >
   <%= title %>
 </button>
