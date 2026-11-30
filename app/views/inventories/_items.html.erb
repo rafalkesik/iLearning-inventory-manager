@@ -1,15 +1,15 @@
-<% if @items.empty? %>
-  <p class='mt-5'>No items have been added to this inventory yet.</p>
-<% else %>
-  <%= form_with do %>
-    <div>
-      <div class="digg_pagination mb-1">
-        <%= will_paginate @items, container: false %>
-      </div>
+<%= form_with do %>
+  <div>
+    <div class="digg_pagination mb-1">
+      <%= will_paginate @items, container: false %>
+    </div>
 
-      <%= render 'inventories/inventory_items_toolbar' %> 
+    <%= render 'inventories/inventory_items_toolbar' %> 
 
+    <% if @items.empty? %>
+      <p class='mt-5'>No items have been added to this inventory yet.</p>
+    <% else %>
       <%= render 'inventories/items_table' %>
+    <% end %>
   </div>
-  <% end  %>
-<% end %>
+<% end  %>
