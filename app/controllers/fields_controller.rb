@@ -1,5 +1,7 @@
 class FieldsController < ApplicationController
   before_action :authenticate_user
+  before_action :verify_fields_selected, only: %i[bulk_destroy]
+
   
   def new
     @inventory = Inventory.find(params[:inventory_id])
@@ -31,9 +33,18 @@ class FieldsController < ApplicationController
   end
 
   def bulk_destroy
+    Field.where(id: params[:field_ids]).destroy_all
+
+    flash[:success] = "Successfully deleted fields"
+    redirect_to inventory_path(params[:inventory_id]), status: :see_other
   end
 
   private
+
+    def verify_fields_selected
+      return if params[:field_ids].present?
+      redirect_back fallback_location: root_path, alert: "No fields selected", status: :see_other
+    end
 
     def field_params
       params.require(:field).permit(:title, :description, :field_type, :is_displayed)
