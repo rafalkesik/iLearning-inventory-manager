@@ -4,9 +4,11 @@
   </h1>
 
   <div class='w-75 ms-3 d-flex flex-column gap-3'>
-    <%= link_to "Add new inventory", new_inventory_path,
-                class: 'btn btn-primary align-self-start' %>
-    
+    <% if current_user %>
+      <%= link_to "Add new inventory", new_inventory_path,
+                  class: 'btn btn-primary align-self-start' %>
+    <% end %>
+
     <% @inventories.each do |inventory| %>
       <%= render 'inventories/inventory_card', inventory: inventory %>
     <% end %>

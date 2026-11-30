@@ -21,14 +21,16 @@
             <p class="card-text"><%= @inventory.description %></p>
           </div>
           
-          <div class='col-4 fw-lighter fw-italic text-end d-flex flex-column gap-2'>
-            <%= button_to "Delete", inventory_path, method: :delete,
-                          form: { data: { turbo_confirm: "Are you sure?" } },
-                          class: 'btn btn-outline-danger align-self-end' %>
-            <p class='mt-auto'>
-              Author: <%= @inventory.author.email %>
-            </p>
-          </div>
+          <% if current_user %>
+            <div class='col-4 fw-lighter fw-italic text-end d-flex flex-column gap-2'>
+              <%= button_to "Delete", inventory_path, method: :delete,
+                            form: { data: { turbo_confirm: "Are you sure?" } },
+                            class: 'btn btn-outline-danger align-self-end' %>
+              <p class='mt-auto'>
+                Author: <%= @inventory.author.email %>
+              </p>
+            </div>
+          <% end %>
         </div>
       </div>
     </div>

@@ -1,4 +1,5 @@
 class ItemsController < ApplicationController
+  before_action :authenticate_user
   before_action :verify_items_selected, only: %i[bulk_destroy]
   before_action :verify_field, only: [:create]
 
