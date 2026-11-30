@@ -28,7 +28,7 @@ class ItemsController < ApplicationController
     Item.where(id: params[:items_ids]).destroy_all
 
     flash[:success] = "Successfully deleted items"
-    redirect_back fallback_location: root_path, status: :see_other
+    redirect_to inventory_path(params[:inventory_id]), status: :see_other
   end
 
   private
