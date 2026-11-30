@@ -15,16 +15,17 @@
         </div>
         <div>
           <%= f.label :visibility, class: 'form-label' %>
-          <%= f.select :visibility, [["Private", "private"], ["Public", "public"]], {},
+          <%= f.select :visibility, [["Private", "private"], ["Public", "public"]],
+                        { prompt: "Choose visibility..."},
                         class: 'form-select', required: true %>
         </div>
-        <div class='mt-5'>
+        <div>
           <%= f.label :category_id, "Category", class: 'form-label' %>
           <%= f.select :category_id, @categories,
                         { prompt: "Choose category..." },
                         class: 'form-select', required: true %>
         </div>
-        <div>
+        <div class='mt-5'>
           <%= f.label :tag_names, "Tag (optional)", class: 'form-label' %>
           <%= f.select :tag_names, @tags, {},
                         { multiple: true,

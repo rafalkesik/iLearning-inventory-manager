@@ -1,10 +1,10 @@
 module PagesHelper
-  def nav_tab(name, active: false)
+  def nav_tab(name, active: false, disabled: false)
     label = name.parameterize(separator: '_')
     tag.li(class: 'nav-item', role: 'presentation') do
       tag.button(
         name,
-        class: class_names('nav-link', active: active),
+        class: class_names('nav-link', active: active, disabled: disabled),
         id:    "#{label}-tab",
         type: 'button',
         role: 'tab',
