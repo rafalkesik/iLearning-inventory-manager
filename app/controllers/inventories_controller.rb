@@ -12,8 +12,9 @@ class InventoriesController < ApplicationController
   end
 
   def show
-    @tabs = ['Items', 'Chat ∅', 'Settings ∅', 'Custom ID ∅', 'Fields ∅', 'Access ∅', 'Stats ∅', 'Export ∅']
+    @tabs = ['Items', 'Fields', 'Chat ∅', 'Settings ∅', 'Custom ID ∅', 'Access ∅', 'Stats ∅', 'Export ∅']
     @inventory = Inventory.find(params[:id])
+    @fields = @inventory.fields.order(:position).paginate(page: params[:page])
     @visible_fields = @inventory.fields.where(is_displayed: true)
     @items = @inventory.items
                        .includes(:field_values)

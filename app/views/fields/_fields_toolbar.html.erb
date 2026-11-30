@@ -1,0 +1,12 @@
+<% if current_user %>
+  <div class='bg-body-tertiary p-2 d-flex flex-wrap gap-2'>
+    <%= render partial: 'shared/toolbar_button',
+              locals: { color_class: "btn-success", action: inventory_fields_path(@inventory),
+                        title: "⏫️ New item", desc: "", method: "post" } %>
+
+
+    <%= render partial: 'shared/toolbar_button',
+              locals: { color_class: "btn-danger", action: bulk_destroy_inventory_fields_path(@inventory),
+                        title: "🗑️", desc: "Delete selected items", method: "delete" } %>
+  </div>
+<% end %>

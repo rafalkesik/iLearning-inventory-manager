@@ -1,4 +1,7 @@
 class FieldsController < ApplicationController
+  def create
+  end
+
   def move
     inventory = Inventory.find(params[:inventory_id])
 
@@ -8,5 +11,8 @@ class FieldsController < ApplicationController
     end
 
     head :no_content
+  end
+
+  def bulk_destroy
   end
 end

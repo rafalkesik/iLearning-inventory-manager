@@ -1,0 +1,15 @@
+<%= form_with do %>
+  <div>
+    <div class="digg_pagination mb-1">
+      <%= will_paginate @fields, container: false %>
+    </div>
+
+    <%= render 'fields/fields_toolbar' %> 
+
+    <% if @fields.empty? %>
+      <p class='mt-5'>No fields have been added to this inventory yet.</p>
+    <% else %>
+      <%= render 'fields/fields_table' %>
+    <% end %>
+  </div>
+<% end  %>
