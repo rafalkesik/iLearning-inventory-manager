@@ -10,7 +10,7 @@ Rails.application.routes.draw do
     end
   end
   resources :inventories, only: %i[index show new create destroy] do
-    resources :fields do
+    resources :fields, only: %i[new] do
       patch :move, on: :member
       delete :bulk_destroy, on: :collection
     end
