@@ -33,10 +33,20 @@ class UsersController < ApplicationController
   end
 
   def salesforce_account
-    @response_body = Salesforce::AccountCreator.new.call
+    @response_body = Salesforce::AccountCreator.new(
+      @user, salesforce_params
+    ).call
 
     puts "SALESFORCE API RESPONSE:"
     puts @response_body
+
+    if @response_body['success'] === true
+      flash[:success] = "Submition successful"
+      redirect_to root_path, status: :see_other
+    else
+      flash[:warning] = "Something went wrong. Please try again."
+      redirect_to user_path(current_user), status: :see_other
+    end
   end
 
   private
@@ -51,7 +61,7 @@ class UsersController < ApplicationController
       redirect_to users_path, alert: "No users selected", status: :see_other
     end
 
-    def salesforce_account_params
-      params.require[:salesforce_account].permit(:name)
+    def salesforce_params
+      params.require(:salesforce).permit(:first_name, :last_name, :company, :email)
     end
 end

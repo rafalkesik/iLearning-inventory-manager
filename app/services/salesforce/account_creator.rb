@@ -7,6 +7,10 @@ module Salesforce
   SF_ACCOUNT_PATH = '/services/data/v68.0/sobjects/Account'
 
   class AccountCreator
+    def initialize(user, params)
+      @user = user, @params = params
+    end
+
     def call        
       uri = URI("#{SF_URL}#{SF_ACCOUNT_PATH}")
 
@@ -14,8 +18,7 @@ module Salesforce
       req['Authorization'] = "Bearer #{ENV['SALESFORCE_ACCESS_TOKEN']}"
       req['Content-Type']  = 'application/json'
       req.body = {
-        "Name": "Captain Jack Sparrow",
-        "ShippingCity": "Jamaica"
+        "Name": @params['company'],
       }.to_json
 
       res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) do |http|

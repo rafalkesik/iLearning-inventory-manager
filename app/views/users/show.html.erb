@@ -1,4 +1,15 @@
-<h1>User #007</h1>
-
-<p>...</p>
-<p>actually his id is <%= @user.id %></p>
+<div class='ms-5'>
+  <h1 class='mb-5'>Profile</h1>
+  
+  <div class='ms-3 d-flex flex-column gap-5'>
+    <div>
+      <h5>Your e-mail:</h5>
+      <p class='ms-2'><%= @user.email %></p>
+    </div>
+    <div>
+      <h5>Get special offers</h5>
+      <p>🎁 Fill in our questionnaire, to get special offers to your e-mail 🎁</p>
+      <%= link_to "See more", questionnaire_path, class: "btn btn-primary" %>
+    </div>
+  </div>
+</div>
