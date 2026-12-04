@@ -118,6 +118,7 @@ GEM
       railties (>= 7.0)
       responders
       warden (~> 1.2.3)
+    dotenv (3.2.0)
     drb (2.2.3)
     erb (6.0.7)
     erubi (1.13.1)
@@ -304,6 +305,7 @@ DEPENDENCIES
   capybara
   debug
   devise (~> 5.0)
+  dotenv
   importmap-rails
   jbuilder
   pg (~> 1.1)

@@ -32,6 +32,13 @@ class UsersController < ApplicationController
     redirect_to users_path, status: :see_other
   end
 
+  def salesforce_account
+    @response_body = Salesforce::AccountCreator.new.call
+
+    puts "SALESFORCE API RESPONSE:"
+    puts @response_body
+  end
+
   private
 
     def verify_admin
@@ -42,5 +49,9 @@ class UsersController < ApplicationController
     def verify_users_selected
       return if params[:user_ids].present?
       redirect_to users_path, alert: "No users selected", status: :see_other
+    end
+
+    def salesforce_account_params
+      params.require[:salesforce_account].permit(:name)
     end
 end

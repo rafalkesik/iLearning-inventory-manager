@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   
   devise_for :users
   resources :users, only: %i[index show] do
+    post :salesforce_account, on: :member
     collection do
       delete :bulk_destroy
       patch  :bulk_promote

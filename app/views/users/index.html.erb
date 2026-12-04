@@ -1,3 +1,5 @@
 <h1>Manage users</h1>
 
 <%= render 'users/users_table' %>
+
+<%= button_to "Generate SF account", salesforce_account_user_path(id: 1), method: :post %>
