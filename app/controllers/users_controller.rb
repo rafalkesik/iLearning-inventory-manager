@@ -33,14 +33,14 @@ class UsersController < ApplicationController
   end
 
   def salesforce_account
-    @response_body = Salesforce::AccountCreator.new(
+    response = Salesforce::AccountAndContactCreator.new(
       @user, salesforce_params
     ).call
 
     puts "SALESFORCE API RESPONSE:"
-    puts @response_body
+    puts response
 
-    if @response_body['success'] === true
+    if response[:success]
       flash[:success] = "Submition successful"
       redirect_to root_path, status: :see_other
     else
